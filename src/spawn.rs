@@ -578,7 +578,7 @@ pub(crate) fn handle_load_robot(
 
         ew_robot_loaded.write(RobotLoaded {
             handle: robot_handle,
-            mesh_dir: event.mesh_dir.clone().replace("assets/", ""),
+            mesh_dir: event.mesh_dir.clone(),
             marker: event.marker,
             robot_type: event.robot_type,
             uav_descriptor: event.uav_descriptor.clone(),

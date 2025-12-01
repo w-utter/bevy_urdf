@@ -11,6 +11,7 @@ pub struct SensorsRead {
     pub handle: Handle<UrdfAsset>,
     pub transforms: Vec<Transform>,
     pub joint_angles: Vec<f32>,
+    pub joint_velocities: Vec<f32>,
 }
 
 #[derive(Message)]

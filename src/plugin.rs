@@ -394,6 +394,7 @@ fn read_sensors(
 ) {
     let mut readings_hashmap: HashMap<Handle<UrdfAsset>, Vec<Transform>> = HashMap::new();
     let mut joint_angles: HashMap<Handle<UrdfAsset>, Vec<f32>> = HashMap::new();
+    let mut joint_velocities: HashMap<Handle<UrdfAsset>, Vec<f32>> = HashMap::new();
 
     for (parent_entity, urdf_robot) in &mut q_urdf_robots.iter() {
         for (_, child_of, transform, _) in q_urdf_rigid_bodies.iter() {
@@ -429,11 +430,16 @@ fn read_sensors(
                                 let rb2 = rb2.unwrap();
 
                                 let angle = revolute.angle(rb1.rotation(), rb2.rotation());
+                                let velocity = (rb1.angvel() - rb2.angvel()).dot(&nalgebra::Vector3::new(1., 1., 1.));
 
                                 joint_angles
                                     .entry(urdf_robot.handle.clone())
                                     .or_default()
                                     .push(angle);
+                                joint_velocities
+                                    .entry(urdf_robot.handle.clone())
+                                    .or_default()
+                                    .push(velocity);
                             }
                         }
                     }
@@ -447,6 +453,7 @@ fn read_sensors(
             transforms: transforms.clone(),
             handle: key.clone(),
             joint_angles: joint_angles.entry(key.clone()).or_default().clone(),
+            joint_velocities: joint_velocities.entry(key.clone()).or_default().clone(),
         });
     }
 }
